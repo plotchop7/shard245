@@ -593,7 +593,7 @@ input[type="search"]::-webkit-search-decoration {
   color: var(--muted);
 }
 
-/* Кнопка поиска / крестик очистки (крест без анимации) */
+/* Кнопка-стрелка / крест внутри поиска (без анимации крестика) */
 .search-action {
   position: relative;
   width: 30px;
@@ -609,19 +609,16 @@ input[type="search"]::-webkit-search-decoration {
   justify-content: center;
   cursor: pointer;
   opacity: 0;
-  transform: translate3d(6px, 0, 0) scale(0.76);
   pointer-events: none;
-  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-mid) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  transition: opacity var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
 }
 
 .search-action.visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
   pointer-events: auto;
 }
 
 .search-action:active {
-  transform: scale(0.84);
   background: var(--surface-hi);
 }
 
