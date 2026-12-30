@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.shard.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.shard.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 245
+        versionName "2.4.5"
+    }
+
+    signingConfigs {
+        shardFixed {
+            storeFile file('shard.keystore')
+            storePassword 'shardkey'
+            keyAlias 'shard'
+            keyPassword 'shardkey'
+            v1SigningEnabled true
+            v2SigningEnabled true
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.shardFixed
+        }
+        release {
+            signingConfig signingConfigs.shardFixed
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs_nio:2.0.4'
+    implementation 'com.github.teamnewpipe:NewPipeExtractor:v0.27.2'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+}
