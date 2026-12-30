@@ -2,7 +2,7 @@
   'use strict';
   const Shard = (global.Shard = global.Shard || {});
 
-  const APP_VERSION = '2.4.5-fix';
+  const APP_VERSION = '2.4.5-sh';
 
   const SORT_OPTIONS = [
     ['added', 'По дате'],
