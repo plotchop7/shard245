@@ -280,12 +280,6 @@
     body.classList.add(dir === 'left' ? 'anim-slide-left' : (dir === 'right' ? 'anim-slide-right' : 'anim-swap'));
   }
 
-  function launchSearchArrow() {
-    const btn = $('btn-search-act');
-    if (!btn || !btn.classList.contains('visible')) return;
-    pulseClass(btn, 'is-launching', 340);
-  }
-
   function playAllStartIndex(st) {
     return (st && st.playback && st.playback.shuffle) ? -1 : 0;
   }
@@ -2118,8 +2112,6 @@
     if (handleEasterCommand(q)) {
       return;
     }
-
-    launchSearchArrow();
 
     if (source === 'local') {
       ui.searchMode = true;

@@ -593,7 +593,7 @@ input[type="search"]::-webkit-search-decoration {
   color: var(--muted);
 }
 
-/* Кнопка-стрелка / крест внутри поиска: плавный морфинг двух слоёв без скачков */
+/* Кнопка поиска / крестик очистки (крест без анимации) */
 .search-action {
   position: relative;
   width: 30px;
@@ -634,37 +634,22 @@ input[type="search"]::-webkit-search-decoration {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-mid) var(--ease-out);
 }
 
 .search-action .ic-go {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  display: block;
 }
 
 .search-action .ic-clear {
-  opacity: 0;
-  transform: rotate(-90deg) scale(0.65);
+  display: none;
 }
 
 .search-action.is-clear .ic-go {
-  opacity: 0;
-  transform: translate3d(6px, 0, 0) scale(0.65);
+  display: none;
 }
 
 .search-action.is-clear .ic-clear {
-  opacity: 1;
-  transform: rotate(0deg) scale(1);
-}
-
-.search-action.is-launching .ic-go {
-  animation: arrow-launch 320ms var(--ease-out);
-}
-
-@keyframes arrow-launch {
-  0% { transform: translate3d(0, 0, 0); opacity: 1; }
-  45% { transform: translate3d(6px, 0, 0); opacity: 0.2; }
-  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+  display: block;
 }
 
 .source-toggle {
