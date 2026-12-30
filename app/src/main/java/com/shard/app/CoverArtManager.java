@@ -458,5 +458,3 @@ public final class CoverArtManager {
         return sq;
     }
 }
-
-

@@ -5,5 +5,3 @@
         <domain includeSubdomains="false">localhost</domain>
     </domain-config>
 </network-security-config>
-
-

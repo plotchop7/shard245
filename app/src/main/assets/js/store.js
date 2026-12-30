@@ -324,5 +324,3 @@
 
   Shard.Store = Store;
 })(window);
-
-

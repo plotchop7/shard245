@@ -620,4 +620,3 @@ public class ShardDownloadService extends Service {
         return null;
     }
 }
-

@@ -2,13 +2,8 @@ plugins {
     id 'com.android.application'
 }
 
-def autoVersionCode = ((System.currentTimeMillis() / 1000L) - 1700000000L) as int
-def dynVersionCode = project.hasProperty('appVersionCode')
-        ? project.property('appVersionCode').toString().toInteger()
-        : autoVersionCode
-def dynVersionName = project.hasProperty('appVersionName')
-        ? project.property('appVersionName').toString()
-        : "2.4.6"
+def runNumEnv = System.getenv("GITHUB_RUN_NUMBER")
+def runNum = (runNumEnv != null && runNumEnv.isInteger()) ? runNumEnv.toInteger() : 1
 
 android {
     namespace 'com.shard.app'
@@ -18,8 +13,8 @@ android {
         applicationId "com.shard.app"
         minSdk 26
         targetSdk 34
-        versionCode dynVersionCode
-        versionName dynVersionName
+        versionCode 245 + Math.max(1, runNum)
+        versionName "2.4.5-fix"
     }
 
     signingConfigs {
@@ -28,9 +23,8 @@ android {
             storePassword 'shardkey'
             keyAlias 'shard'
             keyPassword 'shardkey'
-            enableV1Signing true
-            enableV2Signing true
-            enableV3Signing true
+            v1SigningEnabled true
+            v2SigningEnabled true
         }
     }
 
